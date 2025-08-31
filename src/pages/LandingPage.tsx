@@ -6,7 +6,7 @@ import { PlayIcon, Bars3Icon, XMarkIcon, MoonIcon, SunIcon } from '@heroicons/re
 import { useTheme } from '../hooks/useTheme';
 import { Card, CardContent } from '../components/ui';
 import { 
-  SparklesIcon,
+  SparklesIcon, 
   CloudArrowUpIcon,
   CpuChipIcon,
   RocketLaunchIcon,
@@ -20,6 +20,9 @@ export function LandingPage() {
   
   // Slide button state
   const [slideProgress, setSlideProgress] = useState(0);
+  
+  // Pricing toggle state
+  const [isAnnualPricing, setIsAnnualPricing] = useState(false);
 
   const features = [
     {
@@ -48,6 +51,7 @@ export function LandingPage() {
     {
       name: 'Free',
       price: '$0',
+      annualPrice: '$0',
       description: 'Perfect for getting started',
       features: [
         'Up to 5 video uploads per month',
@@ -59,6 +63,7 @@ export function LandingPage() {
     {
       name: 'Pro',
       price: '$19',
+      annualPrice: '$190',
       description: 'For content creators',
       features: [
         'Unlimited video uploads',
@@ -72,6 +77,7 @@ export function LandingPage() {
     {
       name: 'Enterprise',
       price: '$99',
+      annualPrice: '$990',
       description: 'For teams and businesses',
       features: [
         'Everything in Pro',
@@ -100,7 +106,7 @@ export function LandingPage() {
         <div className="flex items-center justify-between h-28">
           {/* Mobile: Single pill container for logo and hamburger */}
           <div className="md:hidden w-full">
-            <div className="bg-white dark:bg-gray-800 rounded-full px-6 py-2 flex items-center justify-between">
+            <div className="bg-white dark:bg-gray-800 rounded-full px-6 py-2 flex items-center justify-between border-2 border-blue-200 dark:border-purple-300">
           {/* Logo */}
               <div className="flex items-center">
                 <img 
@@ -234,7 +240,7 @@ export function LandingPage() {
       <LandingHeader />
       
       {/* Hero Section */}
-      <section className="pt-48 pb-24 relative overflow-hidden">
+      <section className="relative pt-40 pb-24 overflow-hidden">
         {/* Light purple-blue background palette */}
         <div className="absolute inset-0 bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50 dark:from-purple-900/20 dark:via-blue-900/20 dark:to-indigo-900/20"></div>
         
@@ -276,22 +282,22 @@ export function LandingPage() {
               transition={{ delay: 0.4 }}
               className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6 leading-tight"
             >
-              Create Amazing Videos with{' '}
+                Create Amazing Videos with{' '}
               <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                AI Power
-              </span>
+                  AI Power
+                </span>
             </motion.h1>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
                 Transform your video editing workflow with our cutting-edge AI technology. 
                 Upload, edit, and create professional videos in minutes, not hours.
               </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
-              >
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
+            >
                 {/* Mobile: Slide to right button */}
                 <div className="block sm:hidden w-full max-w-sm mx-auto">
                   <div className="relative bg-gray-200 dark:bg-gray-700 rounded-full h-16 w-full overflow-hidden">
@@ -342,15 +348,15 @@ export function LandingPage() {
                 
                 {/* Desktop: Regular buttons */}
                 <div className="hidden sm:flex gap-4">
-                  <Button size="lg" className="text-lg px-8 py-4">
-                    <PlayIcon className="h-5 w-5 mr-2" />
-                    Start Creating
-                  </Button>
-                  <Button variant="outline" size="lg" className="text-lg px-8 py-4">
-                    Watch Demo
-                  </Button>
-                </div>
-              </motion.div>
+              <Button size="lg" className="text-lg px-8 py-4">
+                <PlayIcon className="h-5 w-5 mr-2" />
+                Start Creating
+              </Button>
+              <Button variant="outline" size="lg" className="text-lg px-8 py-4">
+                Watch Demo
+              </Button>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -394,6 +400,93 @@ export function LandingPage() {
                     </p>
                   </CardContent>
                 </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Step-by-Step Process Section */}
+      <section className="py-24 bg-gray-50 dark:bg-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="inline-flex items-center space-x-2 bg-gradient-to-r from-primary-500/10 to-secondary-500/10 rounded-full px-4 py-2 mb-6"
+            >
+              <span className="text-sm font-semibold text-primary-600 dark:text-primary-400">
+                ⚡ Create Amazing Videos in 3 Simple Steps
+              </span>
+            </motion.div>
+            
+            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+              Never manually edit videos{' '}
+              <span className="bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent">
+                ever again
+              </span>
+            </h2>
+            
+            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+              From upload to export, SNIPPO handles everything with AI-powered automation
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-5xl mx-auto">
+            {[
+              {
+                step: 'STEP 1',
+                title: 'Upload & Analyze',
+                description: 'Drag and drop your videos. Our AI analyzes content and suggests optimal editing points.',
+                icon: '📁'
+              },
+              {
+                step: 'STEP 2',
+                title: 'AI-Powered Editing',
+                description: 'Automatic caption generation, smart cuts, and intelligent content optimization.',
+                icon: '🤖'
+              },
+              {
+                step: 'STEP 3',
+                title: 'Export & Share',
+                description: 'Download in multiple formats ready for any platform - TikTok, YouTube, Instagram.',
+                icon: '🚀'
+              }
+            ].map((step, index) => (
+              <motion.div
+                key={step.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.2 }}
+                className="text-center relative"
+              >
+                <div className="relative">
+                  <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                    {step.icon}
+                  </div>
+                  {index < 2 && (
+                    <div className="hidden md:block absolute top-10 -right-6 w-12 h-0.5 bg-gradient-to-r from-primary-500 to-secondary-500"></div>
+                  )}
+                </div>
+                <div className="mb-4">
+                  <span className="inline-block bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs font-bold px-3 py-1 rounded-full">
+                    {step.step}
+                  </span>
+                </div>
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                  {step.description}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -455,75 +548,100 @@ export function LandingPage() {
                   {/* Video Example 1 */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video1.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
 
                   {/* Video Example 2 */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-green-500 to-blue-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video2.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
 
                   {/* Video Example 3 */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video3.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
 
                   {/* Video Example 4 */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video4.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
 
                   {/* Video Example 5 */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-indigo-500 to-cyan-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video5.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
 
@@ -531,75 +649,100 @@ export function LandingPage() {
                   {/* Video Example 1 (Duplicate) */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video1.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
 
                   {/* Video Example 2 (Duplicate) */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-green-500 to-blue-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video2.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
 
                   {/* Video Example 3 (Duplicate) */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video3.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
 
                   {/* Video Example 4 (Duplicate) */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video4.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
 
                   {/* Video Example 5 (Duplicate) */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5 }}
                     className="flex-shrink-0 group cursor-pointer"
                   >
-                    <div className="w-[280px] aspect-[9/16] bg-gradient-to-br from-indigo-500 to-cyan-600 rounded-2xl shadow-lg overflow-hidden relative">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <PlayIcon className="h-12 w-12 text-white opacity-80 group-hover:opacity-100 transition-opacity" />
-                      </div>
+                    <div className="w-[280px] aspect-[9/16] bg-gray-900 rounded-2xl shadow-lg overflow-hidden relative">
+                      <video
+                        src="/videos/video5.mp4"
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        preload="auto"
+                      />
                     </div>
                   </motion.div>
                 </div>
@@ -625,66 +768,63 @@ export function LandingPage() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 md:py-32 bg-gradient-to-br from-white via-gray-50 to-white dark:from-gray-800 dark:via-gray-900 dark:to-gray-800">
+      <section className="py-24 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12 md:mb-20"
+            className="text-center mb-16"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center space-x-2 bg-gradient-to-r from-primary-500/10 to-secondary-500/10 rounded-full px-3 md:px-4 py-1.5 md:py-2 mb-4 md:mb-6"
+              className="inline-flex items-center space-x-2 bg-gradient-to-r from-primary-500/10 to-secondary-500/10 rounded-full px-4 py-2 mb-6"
             >
-              <span className="text-xs md:text-sm font-semibold text-primary-600 dark:text-primary-400">
+              <span className="text-sm font-semibold text-primary-600 dark:text-primary-400">
                 ⭐ Customer Stories
               </span>
             </motion.div>
             
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4 md:mb-6 leading-tight px-4">
+            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
               Loved by{' '}
               <span className="bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent">
                 creators worldwide
               </span>
             </h2>
             
-            <p className="text-lg md:text-xl lg:text-2xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed px-4">
-              See what our users are saying about their{' '}
-              <span className="font-semibold text-primary-600 dark:text-primary-400">
-                SNIPPO experience
-              </span>
+            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+              Join thousands of content creators who trust SNIPPO for their video editing needs
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto mb-16">
             {[
               {
-                name: "Sarah Chen",
-                role: "Content Creator",
-                avatar: "👩‍🎨",
+                name: 'Alex Chen',
+                role: 'Content Creator',
+                stats: '2.1M',
+                text: 'SNIPPO has revolutionized my workflow. I can create 10x more content in the same time. The AI suggestions are incredibly accurate!',
                 rating: 5,
-                text: "SNIPPO transformed my video editing workflow. What used to take hours now takes minutes. The AI features are incredible!",
-                gradient: "from-pink-500 to-purple-600"
+                gradient: 'from-blue-400 to-purple-500'
               },
               {
-                name: "Marcus Rodriguez",
-                role: "Marketing Director",
-                avatar: "👨‍💼",
+                name: 'Sarah Johnson',
+                role: 'YouTube Influencer',
+                stats: '850K',
+                text: 'I was spending hours on video editing. Now with SNIPPO, I focus on creativity while AI handles the technical stuff. Game changer!',
                 rating: 5,
-                text: "Our team productivity increased by 300% since switching to SNIPPO. The professional results are outstanding.",
-                gradient: "from-blue-500 to-cyan-600"
+                gradient: 'from-pink-400 to-red-500'
               },
               {
-                name: "Emma Thompson",
-                role: "Social Media Manager",
-                avatar: "👩‍💻",
+                name: 'Mike Rodriguez',
+                role: 'TikTok Creator',
+                stats: '1.2M',
+                text: 'The automatic caption generation and smart editing features have made my videos go viral consistently. SNIPPO is my secret weapon!',
                 rating: 5,
-                text: "The automatic caption generation and smart editing suggestions save me so much time. SNIPPO is a game-changer!",
-                gradient: "from-green-500 to-emerald-600"
+                gradient: 'from-green-400 to-blue-500'
               }
             ].map((testimonial, index) => (
               <motion.div
@@ -693,22 +833,32 @@ export function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group"
+                className="relative"
               >
-                <Card className="relative p-6 md:p-8 h-full bg-white dark:bg-gray-800 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 border-0">
+                <Card hover className="p-6 md:p-8 h-full relative overflow-hidden">
                   <CardContent className="space-y-6">
-                    {/* Avatar */}
-                    <div className="flex items-center space-x-4">
-                      <div className={`w-12 h-12 bg-gradient-to-br ${testimonial.gradient} rounded-full flex items-center justify-center text-2xl shadow-lg`}>
-                        {testimonial.avatar}
+                    {/* Creator Stats Badge */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-12 h-12 bg-gradient-to-br ${testimonial.gradient} rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg`}>
+                          {testimonial.name.charAt(0)}
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-gray-900 dark:text-white text-lg">
+                            {testimonial.name}
+                          </h4>
+                          <p className="text-gray-600 dark:text-gray-400 text-sm">
+                            {testimonial.role}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-bold text-gray-900 dark:text-white text-lg">
-                          {testimonial.name}
-                        </h4>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm">
-                          {testimonial.role}
-                        </p>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-primary-600 dark:text-primary-400">
+                          {testimonial.stats}
+                        </div>
+                        <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">
+                          Followers
+                        </div>
                       </div>
                     </div>
 
@@ -824,6 +974,41 @@ export function LandingPage() {
             </p>
           </motion.div>
 
+          {/* Pricing Toggle */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="flex items-center justify-center mb-12 md:mb-16"
+          >
+            <div className="bg-gray-100 dark:bg-gray-800 rounded-full p-1 flex items-center">
+              <button
+                onClick={() => setIsAnnualPricing(false)}
+                className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
+                  !isAnnualPricing
+                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-md'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                }`}
+              >
+                Monthly
+              </button>
+              <button
+                onClick={() => setIsAnnualPricing(true)}
+                className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
+                  isAnnualPricing
+                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-md'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                }`}
+              >
+                Annual
+                <span className="ml-2 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs px-2 py-1 rounded-full">
+                  Save 20%
+                </span>
+              </button>
+            </div>
+          </motion.div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto px-4 md:px-0">
             {plans.map((plan, index) => (
               <motion.div
@@ -867,10 +1052,17 @@ export function LandingPage() {
                     <div className="text-center">
                       <div className="flex items-baseline justify-center">
                         <span className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
-                        {plan.price}
+                          {isAnnualPricing ? plan.annualPrice : plan.price}
                       </span>
-                        <span className="text-lg md:text-xl text-gray-600 dark:text-gray-300 ml-2">/month</span>
+                        <span className="text-lg md:text-xl text-gray-600 dark:text-gray-300 ml-2">
+                          {isAnnualPricing ? '/year' : '/month'}
+                        </span>
                       </div>
+                      {isAnnualPricing && plan.price !== '$0' && (
+                        <p className="text-sm text-green-600 dark:text-green-400 mt-2">
+                          Save ${(parseInt(plan.price.replace('$', '')) * 12 - parseInt(plan.annualPrice.replace('$', '')))} per year
+                        </p>
+                      )}
                     </div>
                     
                     <ul className="space-y-3 md:space-y-4">
@@ -1013,13 +1205,13 @@ export function LandingPage() {
                   {/* Label with enhanced styling */}
                   <div className="relative text-gray-700 dark:text-gray-300 text-base md:text-lg font-medium">
                     Active Users
-                  </div>
+              </div>
                   
                   {/* Decorative element */}
                   <motion.div
                     className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   />
-                </div>
+              </div>
               </motion.div>
               
               <motion.div 
@@ -1049,7 +1241,7 @@ export function LandingPage() {
                   {/* Label with enhanced styling */}
                   <div className="relative text-gray-700 dark:text-gray-300 text-base md:text-lg font-medium">
                     Videos Created
-                  </div>
+              </div>
                   
                   {/* Decorative element */}
                   <motion.div
@@ -1191,7 +1383,7 @@ export function LandingPage() {
               <p className="text-lg md:text-lg text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
                 Available Worldwide
               </p>
-            </motion.div>
+          </motion.div>
           </div>
         </div>
       </section>
@@ -1217,7 +1409,7 @@ export function LandingPage() {
                   <span className="text-primary-400 font-semibold">minutes, not hours</span>.
                 </p>
               </motion.div>
-            </div>
+              </div>
             
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -1260,7 +1452,7 @@ export function LandingPage() {
                 ))}
               </ul>
             </motion.div>
-          </div>
+            </div>
           
           <motion.div
             initial={{ opacity: 0, y: 20 }}
